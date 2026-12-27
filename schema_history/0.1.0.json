@@ -1,0 +1,2283 @@
+{
+  "version": "0.1.0",
+  "fingerprint": "a2d13e5c431d8e78",
+  "descriptor": {
+    "format": 1,
+    "name": "upf",
+    "namespace": "le",
+    "version": "0.1.0",
+    "classes": [
+      {
+        "name": "UpfDirection",
+        "kind": "enum",
+        "values": [
+          {
+            "name": "IN",
+            "value": 0
+          },
+          {
+            "name": "OUT",
+            "value": 1
+          },
+          {
+            "name": "INOUT",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "name": "UpfBoundary",
+        "kind": "enum",
+        "values": [
+          {
+            "name": "BOTH",
+            "value": 0
+          },
+          {
+            "name": "INPUTS",
+            "value": 1
+          },
+          {
+            "name": "OUTPUTS",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "name": "UpfShiftRule",
+        "kind": "enum",
+        "values": [
+          {
+            "name": "BOTH",
+            "value": 0
+          },
+          {
+            "name": "LOW_TO_HIGH",
+            "value": 1
+          },
+          {
+            "name": "HIGH_TO_LOW",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "name": "UpfSense",
+        "kind": "enum",
+        "values": [
+          {
+            "name": "HIGH",
+            "value": 0
+          },
+          {
+            "name": "LOW",
+            "value": 1
+          },
+          {
+            "name": "POSEDGE",
+            "value": 2
+          },
+          {
+            "name": "NEGEDGE",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "name": "UpfControlRole",
+        "kind": "enum",
+        "values": [
+          {
+            "name": "ISOLATE",
+            "value": 0
+          },
+          {
+            "name": "SAVE",
+            "value": 1
+          },
+          {
+            "name": "RESTORE",
+            "value": 2
+          },
+          {
+            "name": "SWITCH",
+            "value": 3
+          },
+          {
+            "name": "ACKNOWLEDGE",
+            "value": 4
+          }
+        ]
+      },
+      {
+        "name": "UpfSupplyStatus",
+        "kind": "enum",
+        "values": [
+          {
+            "name": "UNDETERMINED",
+            "value": 0
+          },
+          {
+            "name": "OFF",
+            "value": 1
+          },
+          {
+            "name": "PARTIAL_ON",
+            "value": 2
+          },
+          {
+            "name": "FULL_ON",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "name": "UpfSwitchStateKind",
+        "kind": "enum",
+        "values": [
+          {
+            "name": "ON",
+            "value": 0
+          },
+          {
+            "name": "PARTIAL_ON",
+            "value": 1
+          },
+          {
+            "name": "OFF",
+            "value": 2
+          },
+          {
+            "name": "ERROR",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "name": "UpfMappingKind",
+        "kind": "enum",
+        "values": [
+          {
+            "name": "ANY",
+            "value": 0
+          },
+          {
+            "name": "ISOLATION",
+            "value": 1
+          },
+          {
+            "name": "LEVEL_SHIFTER",
+            "value": 2
+          },
+          {
+            "name": "RETENTION",
+            "value": 3
+          },
+          {
+            "name": "POWER_SWITCH",
+            "value": 4
+          }
+        ]
+      },
+      {
+        "name": "UpfPowerIntent",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "design",
+            "kind": "ref",
+            "type": "Design",
+            "optional": true
+          },
+          {
+            "name": "version",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "files",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "current_scope",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "root_scope",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "power_model",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "last_sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "domains",
+            "kind": "child",
+            "type": "UpfPowerDomain",
+            "list": true
+          },
+          {
+            "name": "supply_ports",
+            "kind": "child",
+            "type": "UpfSupplyPort",
+            "list": true
+          },
+          {
+            "name": "supply_nets",
+            "kind": "child",
+            "type": "UpfSupplyNet",
+            "list": true
+          },
+          {
+            "name": "connections",
+            "kind": "child",
+            "type": "UpfSupplyConnection",
+            "list": true
+          },
+          {
+            "name": "power_switches",
+            "kind": "child",
+            "type": "UpfPowerSwitch",
+            "list": true
+          },
+          {
+            "name": "supply_states",
+            "kind": "child",
+            "type": "UpfSupplyState",
+            "list": true
+          },
+          {
+            "name": "power_states",
+            "kind": "child",
+            "type": "UpfPowerState",
+            "list": true
+          },
+          {
+            "name": "psts",
+            "kind": "child",
+            "type": "UpfPst",
+            "list": true
+          },
+          {
+            "name": "variations",
+            "kind": "child",
+            "type": "UpfVariation",
+            "list": true
+          },
+          {
+            "name": "cell_mappings",
+            "kind": "child",
+            "type": "UpfCellMapping",
+            "list": true
+          },
+          {
+            "name": "port_attributes",
+            "kind": "child",
+            "type": "UpfPortAttribute",
+            "list": true
+          },
+          {
+            "name": "design_attributes",
+            "kind": "child",
+            "type": "UpfDesignAttribute",
+            "list": true
+          },
+          {
+            "name": "logic_nets",
+            "kind": "child",
+            "type": "UpfLogicNet",
+            "list": true
+          },
+          {
+            "name": "logic_ports",
+            "kind": "child",
+            "type": "UpfLogicPort",
+            "list": true
+          },
+          {
+            "name": "commands",
+            "kind": "child",
+            "type": "UpfCommand",
+            "list": true
+          },
+          {
+            "name": "supply_sets",
+            "kind": "child",
+            "type": "UpfSupplySet",
+            "list": true
+          }
+        ]
+      },
+      {
+        "name": "UpfPowerDomain",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "domains"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "includes_top",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "excluded_elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "excluded_cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "excluded_pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "excluded_ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "atomic",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "available_supplies",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "supply_sets",
+            "kind": "child",
+            "type": "UpfSupplySet",
+            "list": true
+          },
+          {
+            "name": "isolations",
+            "kind": "child",
+            "type": "UpfIsolation",
+            "list": true
+          },
+          {
+            "name": "level_shifters",
+            "kind": "child",
+            "type": "UpfLevelShifter",
+            "list": true
+          },
+          {
+            "name": "retentions",
+            "kind": "child",
+            "type": "UpfRetention",
+            "list": true
+          }
+        ]
+      },
+      {
+        "name": "UpfIsolation",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "domain",
+            "kind": "parent",
+            "type": "UpfPowerDomain",
+            "parent_field": "isolations"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "strategy",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "whole_domain",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "excluded_elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "excluded_cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "excluded_pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "excluded_ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "applies_to",
+            "kind": "enum",
+            "type": "UpfBoundary",
+            "optional": true,
+            "presence": true
+          },
+          {
+            "name": "source_supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sink_supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "location",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "instances",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "name_prefix",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "name_suffix",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "no_isolation",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "force_isolation",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "diff_supply_only",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "clamp_values",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "isolation_supplies",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "power_net",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "ground_net",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "controls",
+            "kind": "child",
+            "type": "UpfControlSignal",
+            "list": true
+          }
+        ]
+      },
+      {
+        "name": "UpfLevelShifter",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "domain",
+            "kind": "parent",
+            "type": "UpfPowerDomain",
+            "parent_field": "level_shifters"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "strategy",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "whole_domain",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "excluded_elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "excluded_cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "excluded_pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "excluded_ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "applies_to",
+            "kind": "enum",
+            "type": "UpfBoundary",
+            "optional": true,
+            "presence": true
+          },
+          {
+            "name": "source_supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sink_supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "location",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "instances",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "name_prefix",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "name_suffix",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "no_shift",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "force_shift",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "rule",
+            "kind": "enum",
+            "type": "UpfShiftRule"
+          },
+          {
+            "name": "threshold",
+            "kind": "scalar",
+            "type": "voltage",
+            "optional": true,
+            "presence": true
+          },
+          {
+            "name": "input_supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "output_supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "internal_supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfRetention",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "domain",
+            "kind": "parent",
+            "type": "UpfPowerDomain",
+            "parent_field": "retentions"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "strategy",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "whole_domain",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "excluded_elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "excluded_cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "excluded_pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "excluded_ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "no_retention",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "retention_supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "power_net",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "ground_net",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "save_condition",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "restore_condition",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "retention_condition",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "use_retention_as_primary",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "instances",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "controls",
+            "kind": "child",
+            "type": "UpfControlSignal",
+            "list": true
+          }
+        ]
+      },
+      {
+        "name": "UpfControlSignal",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "isolation",
+            "kind": "parent",
+            "type": "UpfIsolation",
+            "parent_field": "controls"
+          },
+          {
+            "name": "retention",
+            "kind": "parent",
+            "type": "UpfRetention",
+            "parent_field": "controls"
+          },
+          {
+            "name": "power_switch",
+            "kind": "parent",
+            "type": "UpfPowerSwitch",
+            "parent_field": "controls"
+          },
+          {
+            "name": "role",
+            "kind": "enum",
+            "type": "UpfControlRole"
+          },
+          {
+            "name": "control_port",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "signal",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sense",
+            "kind": "enum",
+            "type": "UpfSense"
+          },
+          {
+            "name": "expression",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "delay",
+            "kind": "scalar",
+            "type": "time",
+            "optional": true,
+            "presence": true
+          },
+          {
+            "name": "net",
+            "kind": "occurrence",
+            "type": "Net",
+            "optional": true
+          },
+          {
+            "name": "pin",
+            "kind": "occurrence",
+            "type": "Pin",
+            "optional": true
+          },
+          {
+            "name": "port",
+            "kind": "occurrence",
+            "type": "Port",
+            "optional": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfSupplyPort",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "supply_ports"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "direction",
+            "kind": "enum",
+            "type": "UpfDirection"
+          },
+          {
+            "name": "domain",
+            "kind": "ref",
+            "type": "UpfPowerDomain",
+            "optional": true
+          },
+          {
+            "name": "power_switch",
+            "kind": "ref",
+            "type": "UpfPowerSwitch",
+            "optional": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfSupplyNet",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "supply_nets"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "domains",
+            "kind": "ref",
+            "type": "UpfPowerDomain",
+            "list": true
+          },
+          {
+            "name": "resolution",
+            "kind": "scalar",
+            "type": "str",
+            "default": "unresolved"
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfSupplySet",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "supply_sets"
+          },
+          {
+            "name": "domain",
+            "kind": "parent",
+            "type": "UpfPowerDomain",
+            "parent_field": "supply_sets"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "handle",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "same_as",
+            "kind": "ref",
+            "type": "UpfSupplySet",
+            "optional": true
+          },
+          {
+            "name": "reference_ground",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "functions",
+            "kind": "child",
+            "type": "UpfSupplyFunction",
+            "list": true
+          }
+        ]
+      },
+      {
+        "name": "UpfSupplyFunction",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "supply_set",
+            "kind": "parent",
+            "type": "UpfSupplySet",
+            "parent_field": "functions"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "function",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "net",
+            "kind": "ref",
+            "type": "UpfSupplyNet",
+            "optional": true
+          },
+          {
+            "name": "same_as",
+            "kind": "ref",
+            "type": "UpfSupplyFunction",
+            "optional": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfSupplyConnection",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "connections"
+          },
+          {
+            "name": "supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "net",
+            "kind": "ref",
+            "type": "UpfSupplyNet",
+            "optional": true
+          },
+          {
+            "name": "function",
+            "kind": "ref",
+            "type": "UpfSupplyFunction",
+            "optional": true
+          },
+          {
+            "name": "port",
+            "kind": "ref",
+            "type": "UpfSupplyPort",
+            "optional": true
+          },
+          {
+            "name": "to_ports",
+            "kind": "ref",
+            "type": "UpfSupplyPort",
+            "list": true
+          },
+          {
+            "name": "design_ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "pin_cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "pin_names",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "pg_types",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "domain",
+            "kind": "ref",
+            "type": "UpfPowerDomain",
+            "optional": true
+          },
+          {
+            "name": "cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "excluded_cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "whole_scope",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "rail",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfPowerSwitch",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "power_switches"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "domain",
+            "kind": "ref",
+            "type": "UpfPowerDomain",
+            "optional": true
+          },
+          {
+            "name": "input_ports",
+            "kind": "ref",
+            "type": "UpfSupplyPort",
+            "list": true
+          },
+          {
+            "name": "output_port",
+            "kind": "ref",
+            "type": "UpfSupplyPort",
+            "optional": true
+          },
+          {
+            "name": "supply_set",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "instances",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "states",
+            "kind": "child",
+            "type": "UpfSwitchState",
+            "list": true
+          },
+          {
+            "name": "controls",
+            "kind": "child",
+            "type": "UpfControlSignal",
+            "list": true
+          }
+        ]
+      },
+      {
+        "name": "UpfSwitchState",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "power_switch",
+            "kind": "parent",
+            "type": "UpfPowerSwitch",
+            "parent_field": "states"
+          },
+          {
+            "name": "state",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "kind",
+            "kind": "enum",
+            "type": "UpfSwitchStateKind"
+          },
+          {
+            "name": "input_port",
+            "kind": "ref",
+            "type": "UpfSupplyPort",
+            "optional": true
+          },
+          {
+            "name": "expression",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfSupplyState",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "supply_states"
+          },
+          {
+            "name": "state",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "net",
+            "kind": "ref",
+            "type": "UpfSupplyNet",
+            "optional": true
+          },
+          {
+            "name": "function",
+            "kind": "ref",
+            "type": "UpfSupplyFunction",
+            "optional": true
+          },
+          {
+            "name": "port",
+            "kind": "ref",
+            "type": "UpfSupplyPort",
+            "optional": true
+          },
+          {
+            "name": "is_off",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "voltage",
+            "kind": "scalar",
+            "type": "voltage",
+            "optional": true,
+            "presence": true
+          },
+          {
+            "name": "voltage_min",
+            "kind": "scalar",
+            "type": "voltage",
+            "optional": true,
+            "presence": true
+          },
+          {
+            "name": "voltage_max",
+            "kind": "scalar",
+            "type": "voltage",
+            "optional": true,
+            "presence": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfPowerState",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "power_states"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "state",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "object_name",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "supply_set",
+            "kind": "ref",
+            "type": "UpfSupplySet",
+            "optional": true
+          },
+          {
+            "name": "domain",
+            "kind": "ref",
+            "type": "UpfPowerDomain",
+            "optional": true
+          },
+          {
+            "name": "supply_expression",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "logic_expression",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "simstate",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "illegal",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "terms",
+            "kind": "child",
+            "type": "UpfStateTerm",
+            "list": true
+          }
+        ]
+      },
+      {
+        "name": "UpfStateTerm",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "power_state",
+            "kind": "parent",
+            "type": "UpfPowerState",
+            "parent_field": "terms"
+          },
+          {
+            "name": "object_name",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "negated",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "is_supply",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "status",
+            "kind": "enum",
+            "type": "UpfSupplyStatus"
+          },
+          {
+            "name": "voltage",
+            "kind": "scalar",
+            "type": "voltage",
+            "optional": true,
+            "presence": true
+          },
+          {
+            "name": "voltage_min",
+            "kind": "scalar",
+            "type": "voltage",
+            "optional": true,
+            "presence": true
+          },
+          {
+            "name": "voltage_max",
+            "kind": "scalar",
+            "type": "voltage",
+            "optional": true,
+            "presence": true
+          },
+          {
+            "name": "state",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "function",
+            "kind": "ref",
+            "type": "UpfSupplyFunction",
+            "optional": true
+          },
+          {
+            "name": "net",
+            "kind": "ref",
+            "type": "UpfSupplyNet",
+            "optional": true
+          },
+          {
+            "name": "port",
+            "kind": "ref",
+            "type": "UpfSupplyPort",
+            "optional": true
+          },
+          {
+            "name": "supply_set",
+            "kind": "ref",
+            "type": "UpfSupplySet",
+            "optional": true
+          },
+          {
+            "name": "domain",
+            "kind": "ref",
+            "type": "UpfPowerDomain",
+            "optional": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfPst",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "psts"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "supplies",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "states",
+            "kind": "child",
+            "type": "UpfPstState",
+            "list": true
+          }
+        ]
+      },
+      {
+        "name": "UpfPstState",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "pst",
+            "kind": "parent",
+            "type": "UpfPst",
+            "parent_field": "states"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "state",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "supply_states",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfVariation",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "variations"
+          },
+          {
+            "name": "supplies",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "range",
+            "kind": "scalar",
+            "type": "double",
+            "list": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfCellMapping",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "cell_mappings"
+          },
+          {
+            "name": "kind",
+            "kind": "enum",
+            "type": "UpfMappingKind"
+          },
+          {
+            "name": "strategies",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "domain",
+            "kind": "ref",
+            "type": "UpfPowerDomain",
+            "optional": true
+          },
+          {
+            "name": "lib_cells",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "port_map",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfPortAttribute",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "port_attributes"
+          },
+          {
+            "name": "elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "excluded_elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "excluded_cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "excluded_pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "excluded_ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "applies_to",
+            "kind": "enum",
+            "type": "UpfBoundary",
+            "optional": true,
+            "presence": true
+          },
+          {
+            "name": "driver_supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "receiver_supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "repeater_supply",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "related_power_port",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "related_ground_port",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "related_bias_ports",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "pg_type",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "clamp_value",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "feedthrough",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "unconnected",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "is_isolated",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "is_analog",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "attribute_names",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "attribute_values",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfDesignAttribute",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "design_attributes"
+          },
+          {
+            "name": "elements",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "cells",
+            "kind": "occurrence",
+            "type": "Instance",
+            "list": true
+          },
+          {
+            "name": "pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "ports",
+            "kind": "occurrence",
+            "type": "Port",
+            "list": true
+          },
+          {
+            "name": "models",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "is_leaf_cell",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "is_macro_cell",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "attribute_names",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "attribute_values",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfLogicNet",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "logic_nets"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "connected_to",
+            "kind": "scalar",
+            "type": "str",
+            "list": true
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfLogicPort",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "logic_ports"
+          },
+          {
+            "name": "name",
+            "kind": "scalar",
+            "type": "str",
+            "index": true
+          },
+          {
+            "name": "direction",
+            "kind": "enum",
+            "type": "UpfDirection"
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "name": "UpfCommand",
+        "kind": "pooled",
+        "fields": [
+          {
+            "name": "intent",
+            "kind": "parent",
+            "type": "UpfPowerIntent",
+            "parent_field": "commands"
+          },
+          {
+            "name": "command",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "text",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "is_upf",
+            "kind": "scalar",
+            "type": "bool"
+          },
+          {
+            "name": "source",
+            "kind": "scalar",
+            "type": "str"
+          },
+          {
+            "name": "sequence",
+            "kind": "scalar",
+            "type": "int"
+          },
+          {
+            "name": "scope",
+            "kind": "scalar",
+            "type": "str"
+          }
+        ]
+      }
+    ]
+  },
+  "core_version": "0.62.0"
+}

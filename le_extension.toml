@@ -1,0 +1,15 @@
+[extension]
+name = "upf"
+version = "0.1.0"
+prefix = "Upf"
+description = "Power intent: reads UPF (IEEE 1801) into domains, supplies, power states and strategies"
+
+[compatibility]
+layout_engine = ">=0.3, <0.4"
+extension_api = 1
+
+[contents]
+cmake = "le_extension.cmake"
+schema = "schema_ext.py"
+tcl_procs = ["tcl/upf.tcl"]
+tcl_tests = ["tests/tcl/upf_test.tcl", "tests/tcl/damaged_test.tcl", "tests/tcl/tcl_lists_test.tcl"]
