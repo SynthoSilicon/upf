@@ -1,0 +1,50 @@
+upf_version 3.1
+set_design_top mv
+create_power_domain PD_AON -include_scope
+create_power_domain PD_CORE -elements {u_core}
+create_supply_port VDD_AON
+create_supply_net VDD_AON -resolve parallel
+connect_supply_net VDD_AON -ports VDD_AON
+create_supply_port VDD_CORE
+create_supply_net VDD_CORE -resolve parallel
+connect_supply_net VDD_CORE -ports VDD_CORE
+create_supply_port VSS
+create_supply_net VSS -resolve parallel
+connect_supply_net VSS -ports VSS
+create_supply_net VDD_SW -domain PD_CORE
+create_supply_set SS_AON -function {power VDD_AON} -function {ground VSS}
+create_supply_set SS_CORE -function {power VDD_SW} -function {ground VSS}
+associate_supply_set SS_AON -handle PD_AON.primary
+associate_supply_set SS_CORE -handle PD_CORE.primary
+create_power_switch SW_CORE -domain PD_CORE  -input_supply_port {vin VDD_CORE} -output_supply_port {vout VDD_SW}  -control_port {sleep iso_en}  -on_state {on vin {!sleep}} -off_state {off {sleep}}
+connect_supply_net VDD_SW -ports u_aon/u_ls/VDDL
+connect_supply_net SS_AON.power -pg_type {primary_power {u_aon r_out}}
+set_isolation iso -domain PD_CORE -applies_to outputs -clamp_value 0  -isolation_supply SS_AON -isolation_signal iso_en -isolation_sense high  -location parent -instance {{u_aon/u_iso A}}
+set_level_shifter ls -domain PD_CORE -applies_to outputs -rule low_to_high  -input_supply SS_CORE -output_supply SS_AON -location parent
+map_level_shifter_cell ls -domain PD_CORE -lib_cells LSLH_X1
+map_isolation_cell iso -domain PD_CORE -lib_cells ISO_X1
+add_power_state -supply SS_AON -state {ON -supply_expr {power == {FULL_ON 0.9} && ground == {FULL_ON 0}} -simstate NORMAL}
+add_power_state -supply SS_CORE  -state {ON -supply_expr {power == {FULL_ON 0.72} && ground == {FULL_ON 0}} -simstate NORMAL}  -state {OFF -supply_expr {power == OFF} -logic_expr {iso_en} -simstate CORRUPT}
+add_power_state -domain PD_CORE  -state {RUN -logic_expr {SS_CORE == ON && SS_AON == ON}}  -state {SLEEP -logic_expr {SS_CORE == OFF && SS_AON == ON}}
+add_port_state VDD_AON -state {nominal 0.9}
+add_port_state VDD_CORE -state {nominal 0.72} -state {off off}
+create_pst modes -supplies {VDD_AON VDD_CORE}
+add_pst_state run -pst modes -state {nominal nominal}
+add_pst_state sleep -pst modes -state {nominal off}
+set_retention ret -domain PD_CORE -elements {u_core/r1} -retention_supply SS_AON -save_signal {iso_en posedge} -restore_signal {iso_en negedge}
+set_retention_control ret2 -domain PD_CORE -save_signal {iso_en high} -restore_signal {iso_en low}
+set_port_attributes -ports {clk d} -driver_supply SS_AON -attribute {note a}
+set_design_attributes -elements {u_core} -is_macro_cell TRUE
+connect_supply_set PD_CORE.primary -connect {power {primary_power}} -exclude_elements {u_core/r1}
+create_logic_net en
+create_logic_port en_p -direction out
+connect_logic_net en -ports {en_p u_aon/iso_en}
+set_variation -supply {VDD_AON} -range {0.9 1.1}
+use_interface_cell both -domain PD_CORE -strategy {iso ls} -lib_cells {LSISO_X1}
+set_scope u_core
+find_objects . -pattern {*1} -object_type inst -transitive
+create_supply_set LOCAL -function {power /VDD_AON}
+set_scope ..
+begin_power_model RAM
+create_power_domain PD_RAM
+end_power_model

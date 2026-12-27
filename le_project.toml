@@ -1,0 +1,19 @@
+# A Layout Engine project: `le install` builds Layout Engine with these
+# extensions into .le/, and `le shell` runs it.
+
+[project]
+name = "upf"
+
+[layout_engine]
+github = "SynthoSilicon/layout_engine"
+# Saved references into the hierarchy and true/false results aren't in a
+# release yet: pinned by commit.
+rev = "c641a547b01f8e510ed0b47b4f818d9077dc207d"
+allow_unsigned = true
+
+[build]
+type = "Release"
+
+[extensions]
+# The extension is this repository's root, so dependents can pin it by GitHub rev.
+upf = { path = "." }
