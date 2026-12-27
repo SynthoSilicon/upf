@@ -5,6 +5,16 @@
 namespace eval upf {
     variable continue_on_error 0
     variable echo 0
+    # This extension's directory: tcl/.. of this file.
+    variable directory [file dirname [file dirname [file normalize [info script]]]]
+}
+
+# The test designs and their UPF (tests/data in the extension's source), for
+# this extension's tests and its dependents'. In a project build (le test),
+# not in a bundle.
+proc upf::test_data {} {
+    variable directory
+    return [file join $directory tests data]
 }
 
 # Raises the error a SWIG command recorded when it returned non-zero.

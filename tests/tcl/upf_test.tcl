@@ -22,6 +22,7 @@ proc write_file {name text} {
 }
 
 set data [file join [file dirname [file normalize [info script]]] .. data]
+expect "test_data finds them" [file normalize [upf::test_data]] [file normalize $data]
 set scratch [file join [expr {[info exists ::env(TMPDIR)] ? $::env(TMPDIR) : "/tmp"}] "upf_[pid]"]
 file mkdir $scratch
 
