@@ -4,7 +4,7 @@ What a UPF file says, as Layout Engine database objects: `get_upf_<type>s`
 (name patterns, `-of`, `-filter`), `get_properties` and `report_properties`
 work on every one. They are saved in `.led` files and can be undone.
 
-- **Only UPF commands make or change them** (`upf_read`, `upf_eval`:
+- **Only UPF commands make or change them** (`read_upf`, `upf_eval`:
   [`COMMANDS.md`](COMMANDS.md)): there are no `create_upf_` or `update_upf_`
   commands. `delete_upf_power_intent upf_power_intent:upf` deletes everything;
   parts can't be deleted.

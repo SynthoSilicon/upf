@@ -159,8 +159,8 @@ proc upf::_with {continue print script} {
     return $result
 }
 
-proc upf_read {args} {
-    set usage "upf_read \[-help\] \[-scope instance\] \[-echo\] \[-continue_on_error\] file"
+proc read_upf {args} {
+    set usage "read_upf \[-help\] \[-scope instance\] \[-echo\] \[-continue_on_error\] file"
     if {[lsearch -exact $args "-help"] >= 0} {
         return "$usage - Reads a UPF file"
     }
@@ -173,7 +173,7 @@ proc upf_read {args} {
         switch -exact -- $arg {
             -scope {
                 if {$i + 1 >= [llength $args]} {
-                    error "upf_read: -scope needs an instance"
+                    error "read_upf: -scope needs an instance"
                 }
                 set scope [lindex $args [incr i]]
             }
@@ -181,18 +181,18 @@ proc upf_read {args} {
             -continue_on_error { set continue 1 }
             default {
                 if {[string match -* $arg] && ![file exists $arg]} {
-                    error "upf_read: unknown option $arg"
+                    error "read_upf: unknown option $arg"
                 }
                 lappend files $arg
             }
         }
     }
     if {[llength $files] != 1} {
-        error "upf_read: expected one UPF file"
+        error "read_upf: expected one UPF file"
     }
     set file [lindex $files 0]
     if {![file isfile $file] || ![file readable $file]} {
-        error "upf_read: \[UPF-016\] can't read $file"
+        error "read_upf: \[UPF-016\] can't read $file"
     }
     if {[catch {
         upf::_with $continue $echo {
@@ -203,12 +203,12 @@ proc upf_read {args} {
             upf::_run_file $file $scope $scope
         }
     } result]} {
-        error "upf_read: $result"
+        error "read_upf: $result"
     }
     return "upf_power_intent:upf"
 }
-register_command_help upf_read \
-    "upf_read \[-help\] \[-scope instance\] \[-echo\] \[-continue_on_error\] file" \
+register_command_help read_upf \
+    "read_upf \[-help\] \[-scope instance\] \[-echo\] \[-continue_on_error\] file" \
     "Reads a UPF (IEEE 1801) file into the current design's power intent, making it if there is none, and returns it. The file runs in a Tcl interpreter of its own, so variables, loops, procs and source work and Layout Engine's own commands are untouched. The whole file is one undo step, and all or nothing: on an error, reported with its file and line, nothing it did is kept. A command that isn't UPF's is an error; a UPF command with no effect here is kept as a upf_command object, with a warning the first time. Docs: COMMANDS.md." \
     {
         {<file> {type file required 1 description {The UPF file}}}
@@ -233,7 +233,7 @@ proc upf_eval {args} {
 }
 register_command_help upf_eval \
     "upf_eval \[-help\] script" \
-    "Runs a script of UPF commands on the current design's power intent and returns its result: one undo step, all or nothing. Commands run in the scope the last upf_eval left (set_scope), at first the top design. Variables and procs it defines stay for later upf_eval and upf_read calls. Docs: COMMANDS.md." \
+    "Runs a script of UPF commands on the current design's power intent and returns its result: one undo step, all or nothing. Commands run in the scope the last upf_eval left (set_scope), at first the top design. Variables and procs it defines stay for later upf_eval and read_upf calls. Docs: COMMANDS.md." \
     {
         {<script> {type str required 1 description {UPF commands, as Tcl}}}
         {-help {type flag required 0 description {Show this usage message and return immediately}}}
