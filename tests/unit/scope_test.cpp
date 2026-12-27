@@ -109,23 +109,40 @@ TEST(Scope, FindObjects)
     EXPECT_EQ(f.error("find_objects . -pattern * -object_type wire"), "UPF-003");
 }
 
-TEST(Commands, UnknownOnesAreKeptWithOneWarning)
+TEST(Commands, UnusedOnesAreKeptWithOneWarning)
 {
     Fixture f;
-    f.ok({"my_vendor_command -a {b c}", "my_vendor_command 2", "bind_checker chk -module m", "name_format -isolation_prefix i_"});
+    f.ok({"bind_checker chk -module {m n}", "bind_checker chk2", "name_format -isolation_prefix i_"});
     const auto &commands = f.root().get_upf_power_intent_commands(f.id());
-    ASSERT_EQ(commands.size(), 4u);
+    ASSERT_EQ(commands.size(), 3u);
     const le::UpfCommandData &first = *f.root().get_upf_command(commands[0]);
-    EXPECT_EQ(first.command, "my_vendor_command");
-    EXPECT_EQ(first.text, "my_vendor_command -a {b c}");
-    EXPECT_FALSE(first.is_upf);
+    EXPECT_EQ(first.command, "bind_checker");
+    EXPECT_EQ(first.text, "bind_checker chk -module {m n}");
     EXPECT_EQ(first.source, "t.upf:1");
-    EXPECT_TRUE(f.root().get_upf_command(commands[2])->is_upf);
-    EXPECT_EQ(f.warned("UPF-006"), 1u);
     EXPECT_EQ(f.warned("UPF-007"), 1u);
     f.messages = {};
-    f.ok("my_vendor_command 3");
-    EXPECT_EQ(f.warned("UPF-006"), 1u) << "again in the next read";
+    f.ok("bind_checker chk3");
+    EXPECT_EQ(f.warned("UPF-007"), 1u) << "again in the next read";
+}
+
+TEST(Commands, UnusedOnesOfEveryVersionAreKnown)
+{
+    // One from the standard's first version, its middle ones and its last.
+    for (const char *line : {"merge_power_domains PD -power_domains {A B}", "create_power_state_group g", "apply_power_model m -elements u", "create_vcm v", "load_upf_library l"})
+    {
+        Fixture f;
+        f.ok(line);
+        EXPECT_EQ(f.warned("UPF-007"), 1u) << line;
+    }
+}
+
+TEST(Commands, UnknownOnesAreErrors)
+{
+    Fixture f;
+    EXPECT_EQ(f.error("create_power_domian PD"), "UPF-006");
+    f.ok("begin_power_model RAM");
+    EXPECT_EQ(f.error("create_power_domian PD"), "UPF-006") << "in a power model too";
+    EXPECT_EQ(f.root().get_upf_power_intent_commands(f.id()).size(), 1u);
 }
 
 TEST(Commands, APowerModelsCommandsAreOnlyKept)

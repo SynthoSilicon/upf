@@ -48,4 +48,3 @@ set_scope ..
 begin_power_model RAM
 create_power_domain PD_RAM
 end_power_model
-my_command a b

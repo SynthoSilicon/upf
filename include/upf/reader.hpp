@@ -39,8 +39,8 @@ namespace upf
     Result<le::UpfPowerIntentId> ensure_intent(le::ext::WriteView &view);
 
     /// @brief Runs one command and returns its Tcl result. `source` is its
-    /// file:line. A command that isn't modelled, or isn't UPF's, is kept as a
-    /// UpfCommand with a warning. After an error the caller fails the view.
+    /// file:line. A command of the standard that isn't modelled is kept
+    /// as a UpfCommand with a warning; one that isn't UPF's is UPF-006. After an error the caller fails the view.
     Result<std::string> exec(le::ext::WriteView &view, std::span<const std::string> words, const std::string &source, Messages &messages);
     /// @brief exec() of a command line, split as a Tcl list.
     Result<std::string> exec(le::ext::WriteView &view, std::string_view line, const std::string &source, Messages &messages);

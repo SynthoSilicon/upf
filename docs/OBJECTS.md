@@ -450,13 +450,12 @@ A control port made in UPF (create_logic_port). Token `upf_logic_port:NAME`. In 
 
 ### `UpfCommand`
 
-A command that was read but has no effect here. Token `upf_command:N`. In `UpfPowerIntent.commands`.
+A UPF command that was read but has no effect here. Token `upf_command:N`. In `UpfPowerIntent.commands`.
 
 | Field | Type | What it is |
 |---|---|---|
 | `command` | str | Its name |
 | `text` | str | The whole command, after Tcl substitution |
-| `is_upf` | bool | It's a command of the UPF standard |
 
 ### Enums
 

@@ -41,7 +41,7 @@ expect "the switched net" [get_properties upf_supply_function:SS_CORE.power .net
 expect "the isolation strategy" [get_properties upf_isolation:PD_CORE.iso .instances] instance:u_aon/u_iso
 expect "states" [lsort [get_properties [get_upf_power_states] .name]] {PD_CORE.RUN PD_CORE.SLEEP SS_AON.ON SS_CORE.OFF SS_CORE.ON}
 expect "the file is noted" [file tail [lindex [get_properties upf_power_intent:upf .files] 0]] mv.upf
-expect "nothing was unknown" [llength [get_upf_commands]] 0
+expect "nothing was unused" [llength [get_upf_commands]] 0
 expect "where it came from" [string match "*mv.upf:*" [get_properties upf_power_domain:PD_CORE .source]] 1
 
 # One undo step.
@@ -60,6 +60,14 @@ upf_read -continue_on_error $bad
 expect "the rest is kept" [get_properties [get_upf_supply_nets] .name] {A B}
 undo
 expect "one step" [llength [get_upf_power_intents]] 0
+
+# A misspelt command stops the file, a UPF command that does nothing here doesn't.
+set bad [write_file misspelt.upf "create_supply_net A\nbind_checker c\ncreate_suply_net B"]
+expect_error "a misspelt command" {upf_read $bad} "upf_read: *misspelt.upf:3: \\\[UPF-006\\\] create_suply_net isn't a UPF command*"
+expect "nothing kept of it" [llength [get_upf_power_intents]] 0
+upf_read -continue_on_error $bad
+expect "passed over" [list [get_properties [get_upf_supply_nets] .name] [get_properties [get_upf_commands] .command]] {A bind_checker}
+undo
 set bad [write_file tcl.upf "create_supply_net A\nset y \$nothing"]
 expect_error "a Tcl error" {upf_read $bad} "upf_read: *tcl.upf:2: can't read \"nothing\"*"
 set bad [write_file open.upf "create_supply_net A\nset y {"]

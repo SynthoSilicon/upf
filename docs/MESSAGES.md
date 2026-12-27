@@ -11,7 +11,7 @@ reading goes on. Both start with the file and line of the command.
 | UPF-003 | error | A value isn't what the option takes, or a list is malformed | |
 | UPF-004 | error | A required option, value or argument is missing | |
 | UPF-005 | error | An option is given twice, there is an argument too many, or two options exclude each other | |
-| UPF-006 | warning | A command isn't UPF's (or Tcl's). It is kept as a `upf_command` | Once per read for each command. Check its spelling |
+| UPF-006 | error | A command is neither UPF's nor Tcl's | Check its spelling. A tool's own command can be left out with Tcl's `if`, or passed over with `-continue_on_error` |
 | UPF-007 | warning | A UPF command has no effect here. It is kept as a `upf_command` | Once per read for each command |
 | UPF-008 | warning | An option has no effect here | Once per read for each command and option |
 | UPF-009 | warning | `upf_version` names a version other than 1.0 to 4.0 | |

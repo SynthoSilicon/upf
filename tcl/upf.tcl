@@ -38,7 +38,7 @@ proc upf::_interp {} {
         }
         interp alias $child load_upf {} ::upf::_load load_upf
         interp alias $child load_upf_protected {} ::upf::_load load_upf_protected
-        # A command that is neither UPF's nor Tcl's is kept, with a warning.
+        # A command that is neither UPF's nor Tcl's goes there for its error.
         interp alias $child unknown {} ::upf::_dispatch
         # A file must not end the user's session.
         interp alias $child exit {} ::upf::_exit
@@ -209,7 +209,7 @@ proc upf_read {args} {
 }
 register_command_help upf_read \
     "upf_read \[-help\] \[-scope instance\] \[-echo\] \[-continue_on_error\] file" \
-    "Reads a UPF (IEEE 1801) file into the current design's power intent, making it if there is none, and returns it. The file runs in a Tcl interpreter of its own, so variables, loops, procs and source work and Layout Engine's own commands are untouched. The whole file is one undo step, and all or nothing: on an error, reported with its file and line, nothing it did is kept. A command that isn't UPF's, or that has no effect here, is kept as a upf_command object, with a warning the first time. Docs: COMMANDS.md." \
+    "Reads a UPF (IEEE 1801) file into the current design's power intent, making it if there is none, and returns it. The file runs in a Tcl interpreter of its own, so variables, loops, procs and source work and Layout Engine's own commands are untouched. The whole file is one undo step, and all or nothing: on an error, reported with its file and line, nothing it did is kept. A command that isn't UPF's is an error; a UPF command with no effect here is kept as a upf_command object, with a warning the first time. Docs: COMMANDS.md." \
     {
         {<file> {type file required 1 description {The UPF file}}}
         {-scope {type str required 0 description {Read it for this instance, as if it were the top design (default: the current design)}}}

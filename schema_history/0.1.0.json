@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "fingerprint": "48aaf282a818b342",
+  "fingerprint": "616550cfb2a0b4f7",
   "descriptor": {
     "format": 1,
     "name": "upf",
@@ -2272,11 +2272,6 @@
             "name": "text",
             "kind": "scalar",
             "type": "str"
-          },
-          {
-            "name": "is_upf",
-            "kind": "scalar",
-            "type": "bool"
           },
           {
             "name": "source",

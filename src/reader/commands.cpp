@@ -45,8 +45,10 @@ namespace upf
             "create_abstract_power_source",
             "create_composite_domain",
             "create_hdl2upf_vct",
+            "create_power_state_group",
             "create_upf2hdl_vct",
             "create_upf_library",
+            "create_vcm",
             "define_always_on_cell",
             "define_diode_clamp",
             "define_isolation_cell",
@@ -57,7 +59,9 @@ namespace upf
             "describe_state_transition",
             "end_power_model",
             "load_simstate_behavior",
+            "load_upf_library",
             "map_repeater_cell",
+            "map_retention_clamp_cell",
             "merge_power_domains",
             "name_format",
             "query_associate_supply_set",
@@ -120,13 +124,12 @@ namespace upf
 
         bool is_unused(std::string_view name) { return std::ranges::contains(unused_commands, name); }
 
-        Result<void> record(Context &ctx, std::string_view name, std::span<const std::string> words, bool is_upf)
+        Result<void> record(Context &ctx, std::string_view name, std::span<const std::string> words)
         {
             le::UpfCommandData data{};
             data.intent = ctx.intent();
             data.command = name;
             data.text = util::join_tcl_list(words);
-            data.is_upf = is_upf;
             UPF_TRY(ctx.stamp(data));
             UPF_TRY(edited(ctx.view().create_upf_command(std::move(data))));
             return {};
@@ -145,7 +148,7 @@ namespace upf
             // name_format only names cells that are still to be inserted, so it needs no warning.
             if (name != "name_format" && name != "end_power_model")
                 ctx.messages().warn_once(std::string(name), "UPF-007", ctx.source(), std::format("{} is kept (UpfCommand), but has no effect", name));
-            UPF_TRY(record(ctx, name, words, true));
+            UPF_TRY(record(ctx, name, words));
             if (name == "begin_power_model")
                 UPF_TRY(set_power_model(ctx, words.size() > 1 && !words[1].empty() ? words[1] : "model"));
             return "";
@@ -206,21 +209,17 @@ namespace upf
             name.remove_prefix(1);
 
         const auto found = commands().find(name);
+        if (found == commands().end() && !is_unused(name))
+            return fail("UPF-006", std::format("{} isn't a UPF command: check its spelling", name));
         if (!ctx.data().power_model.empty())
         {
             if (name == "end_power_model")
                 UPF_TRY(set_power_model(ctx, ""));
-            UPF_TRY(record(ctx, name, words, found != commands().end() || is_unused(name)));
+            UPF_TRY(record(ctx, name, words));
             return "";
         }
         if (found == commands().end())
-        {
-            if (is_unused(name))
-                return not_used(ctx, name, words);
-            messages.warn_once(std::string(name), "UPF-006", source, std::format("{} isn't a UPF command; it is kept (UpfCommand), but has no effect", name));
-            UPF_TRY(record(ctx, name, words, false));
-            return "";
-        }
+            return not_used(ctx, name, words);
 
         const Command &command = found->second;
         if (command.spec.raw)

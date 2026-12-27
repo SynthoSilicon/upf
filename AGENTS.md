@@ -127,9 +127,7 @@ project yet: `le init --layout-engine-path <a Layout Engine checkout>`
   (`1`/`0`, any case; another literal or operator is an error), or stand
   alone: `{.flag}` means `== true`, `{!.flag}` the opposite. Through a
   list, `.pins.flag` holds if any pin's does, so `!.pins.flag` means no
-  pin's does. `get_properties` returns them as `true`/`false`, and so do
-  commands that return a bool: in a script test `if {$x}` or
-  `$x == true`, not `$x == 1`. C++ sees `PropertyValue::Type::BOOL`.
+  pin's does. `get_properties` prints them as `1`/`0`.
 - **Unset optional fields** read as `{}` in `get_properties`, not 0,
   and in `-filter` equal only `{}` (`.load == {}`; `!=` a value matches
   them, `<`/`>` never do). In C++ their `PropertyValue` is
@@ -147,10 +145,6 @@ project yet: `le init --layout-engine-path <a Layout Engine checkout>`
   that aren't known, and leaves `cc_other` unset. Core reads and writes SPEF too: Tcl
   `read_spef`/`write_spef`, C++ `view.read_spef(path, {.corner = "cworst"})`
   and `view.write_spef(path, corner)`.
-  Global routes live in the core `GlobalRoute` class (Layout Engine's
-  `docs/GLOBAL_ROUTES.md`), which global routers write and RC estimators
-  read: build one with `<le/global_route.hpp>`'s `le::ext::GlobalRouteBuilder`
-  (`add_wire`, `add_via`, then `create(view, ...)` or `data(...)`).
 - **Compile options.** Every target compiles with `-Werror=return-type`.
   The core library (`CORE_SOURCES`) must not depend on Tcl or the GUI.
 - **Tests** are written with the code they cover, not after, and
@@ -177,8 +171,7 @@ write one from.
 - **Parallelism:** oneTBB through `LINK le::tbb`, never your own threads, so
   `set_max_concurrency` caps your loops too.
 - **Database classes** ("Database classes"): `schema = "schema_ext.py"` in
-  `[contents]`, defining `VERSION` and `extend(schema)`. Layout Engine's
-  `docs/SCHEMA.md` lists the field types and options. Every field
+  `[contents]`, defining `VERSION` and `extend(schema)`. Every field
   `create_<type>` takes needs an `example` that differs from its default, or
   the build fails. For imported or computed data use `persistent=False` and
   `undoable=False`; `registry.add_create_check`/`add_update_check`/
@@ -292,8 +285,9 @@ up; working out each cell's supply and voltage is for what reads it (`sta`).
 - **Handlers** may leave edits behind when they fail: the caller rolls the
   view back. A reference to an object's data is invalid once another object of
   its class is made.
-- **Strict about names, lenient about commands:** a name that isn't there is an
-  error; a command that isn't known is kept with a warning.
+- **Strict about names and spelling:** a name that isn't there is an error, and
+  so is a command that isn't UPF's. A UPF command with no effect here
+  (`unused_commands`) is kept, with a warning.
 - **Schema:** `docs/OBJECTS.md` lists every field: change both together. Until
   the first release a change re-records `schema_history/0.1.0.json` (delete
   it) and `tests/data/led/0.1.0` (`DISABLED_WriteGoldenFileForThisSchemaVersion`).

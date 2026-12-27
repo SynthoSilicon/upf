@@ -94,5 +94,7 @@ What to know about some of them:
 
 The standard's other commands (`bind_checker`, `add_state_transition`,
 `define_isolation_cell`, `apply_power_model`, `query_*`, `save_upf` and so on)
-have no effect. They, and commands that aren't UPF's at all, are kept in order
-as `upf_command` objects, with one warning for each command name in a read.
+have no effect. They don't stop the file: they are kept in order as
+`upf_command` objects, with one warning for each command name in a read
+(`UPF-007`). A command that is neither the standard's nor Tcl's, such as a
+misspelt one, is an error (`UPF-006`).

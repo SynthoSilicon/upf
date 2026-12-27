@@ -478,11 +478,10 @@ def _other_classes():
             list_name="logic_ports",
         ),
         _class(
-            "UpfCommand", "A command that was read but has no effect here",
+            "UpfCommand", "A UPF command that was read but has no effect here",
             [
                 _f("command", "str", "bind_checker", "Its name"),
                 _f("text", "str", "bind_checker chk -module m", "The whole command, after Tcl substitution"),
-                _f("is_upf", "bool", True, "It's a command of the UPF standard"),
             ],
             list_name="commands",
         ),
