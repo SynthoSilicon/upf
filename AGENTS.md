@@ -297,6 +297,8 @@ up; working out each cell's supply and voltage is for what reads it (`sta`).
 - **Schema:** `docs/OBJECTS.md` lists every field: change both together. Until
   the first release a change re-records `schema_history/0.1.0.json` (delete
   it) and `tests/data/led/0.1.0` (`DISABLED_WriteGoldenFileForThisSchemaVersion`).
+  Write that file with the oldest Layout Engine a dependent pins (sta's): an
+  older one can't open a newer one's file.
   From then on a change needs a new version and a migration.
 - **Sources of truth:** the public IEEE 1801 standard, never its text, tables
   or examples, and no vendor's manuals or files. Test data is our own.

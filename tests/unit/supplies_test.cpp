@@ -137,6 +137,7 @@ TEST(Supplies, PowerSwitch)
     EXPECT_EQ(f.root().get_upf_power_intent_connections(f.id()).size(), 2u) << "its ports are connected to its nets";
     EXPECT_EQ(f.error("create_power_switch S2 -input_supply_port {i VDD} -output_supply_port {o VSW} -on_state {on nope 1}"), "UPF-011");
     EXPECT_FALSE(f.root().get_upf_power_switch_by_name("S2").valid()) << "a failed command leaves nothing";
+    EXPECT_EQ(f.error("create_power_switch S2 -input_supply_port {i VDD} -output_supply_port {o VSW} -instances nope"), "UPF-010");
 }
 
 TEST(Supplies, LogicNetsAndPorts)
@@ -144,6 +145,10 @@ TEST(Supplies, LogicNetsAndPorts)
     Fixture f;
     f.ok({"create_logic_net en", "create_logic_port en_p -direction out", "connect_logic_net en -ports {en_p u_aon/iso_en}"});
     EXPECT_EQ(f.root().get_upf_logic_net(f.root().get_upf_logic_net_by_name("en"))->connected_to, (Names{"en_p", "u_aon/iso_en"}));
+    f.ok("connect_logic_net en -ports {r_out/D clk}");
+    const auto &net = *f.root().get_upf_logic_net(f.root().get_upf_logic_net_by_name("en"));
+    ASSERT_EQ(net.nets.size() + net.pins.size() + net.ports.size(), 3u) << "all but the UPF port are in the design";
+    EXPECT_EQ(f.root().get_pin(net.pins.at(0).id)->name, "D");
     EXPECT_EQ(f.error("connect_logic_net en -ports nope"), "UPF-010");
     EXPECT_EQ(f.error("connect_logic_net no -ports en_p"), "UPF-011");
 }

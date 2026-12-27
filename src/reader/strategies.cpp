@@ -2,6 +2,8 @@
 
 #include "reader/context.hpp"
 
+#include "upf/util/tcl_list.hpp"
+
 #include <algorithm>
 #include <array>
 #include <cctype>
@@ -60,16 +62,18 @@ namespace upf::reader
         }
 
         // Cells already in the design: {instance ?port?} each.
-        Result<std::vector<std::string>> instances(Context &ctx, const Args &args)
+        Result<std::vector<Occ<le::InstanceId>>> instances(Context &ctx, const Args &args)
         {
-            std::vector<std::string> out;
+            std::vector<std::string> names;
             for (const std::string &item : args.list("-instance"))
             {
-                const std::string name = item.substr(0, item.find(' '));
-                UPF_TRY(ctx.cells({name}));
-                out.push_back(ctx.full(name));
+                auto words = util::split_tcl_list(item);
+                UPF_TRY(words);
+                if (words->empty() || words->size() > 2)
+                    return fail("UPF-003", std::format("-instance: '{}' isn't an instance and a port", item));
+                names.push_back(std::move(words->front()));
             }
-            return out;
+            return ctx.cells(names);
         }
 
         Result<std::vector<std::string>> supplies(Context &ctx, const std::vector<std::string> &names)

@@ -252,7 +252,9 @@ namespace upf::reader
         const bool found = walk(out.name,
                                 [&](const Level &level, const std::string &last)
                                 {
-                                    if (level.schematic.valid())
+                                    // A leaf cell's module can be an empty one: a name in it is its pin.
+                                    const bool leaf = level.instance.valid() && level.schematic.valid() && root().get_schematic_instances(level.schematic).empty();
+                                    if (level.schematic.valid() && !leaf)
                                         if (const auto net = root().get_net_by_name(level.schematic, last); net.valid())
                                         {
                                             out.net = {net, level.inside};
@@ -264,7 +266,7 @@ namespace upf::reader
                                             out.pin = {pin, level.outside};
                                             return true;
                                         }
-                                    if (level.schematic.valid())
+                                    if (level.schematic.valid() && !leaf)
                                         if (const auto port = root().get_port_by_name(level.schematic, last); port.valid())
                                         {
                                             out.port = {port, level.inside};

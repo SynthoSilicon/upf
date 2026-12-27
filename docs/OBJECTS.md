@@ -104,7 +104,7 @@ Isolation of a domain's boundary ports (set_isolation). Token `upf_isolation:NAM
 | `source_supply` | str | Only ports driven by this supply set or domain (-source) |
 | `sink_supply` | str | Only ports received by this supply set or domain (-sink) |
 | `location` | str | Where the cells go: self, parent, other, fanout, automatic and so on |
-| `instances` | list of str | Cells already in the design that implement it, by full name |
+| `instances` | list of Instance in place | Cells already in the design that implement it |
 | `name_prefix` | str | Prefix of the names of inserted cells |
 | `name_suffix` | str | Suffix of the names of inserted cells |
 | `no_isolation` | bool | Its ports must not be isolated |
@@ -137,7 +137,7 @@ Level shifting of a domain's boundary ports (set_level_shifter). Token `upf_leve
 | `source_supply` | str | Only ports driven by this supply set or domain (-source) |
 | `sink_supply` | str | Only ports received by this supply set or domain (-sink) |
 | `location` | str | Where the cells go: self, parent, other, fanout, automatic and so on |
-| `instances` | list of str | Cells already in the design that implement it, by full name |
+| `instances` | list of Instance in place | Cells already in the design that implement it |
 | `name_prefix` | str | Prefix of the names of inserted cells |
 | `name_suffix` | str | Suffix of the names of inserted cells |
 | `no_shift` | bool | Its ports must not be level shifted |
@@ -173,7 +173,7 @@ Registers of a domain that keep their state while it is off (set_retention). Tok
 | `restore_condition` | str | Condition for restoring |
 | `retention_condition` | str | Condition for keeping the state |
 | `use_retention_as_primary` | bool | The registers' outputs are driven from the retention supply |
-| `instances` | list of str | Cells already in the design that implement it, by full name |
+| `instances` | list of Instance in place | Cells already in the design that implement it |
 | `controls` | list of UpfControlSignal | Its save and restore signals |
 
 ### `UpfControlSignal`
@@ -268,7 +268,7 @@ A power switch (create_power_switch). Token `upf_power_switch:NAME`. In `UpfPowe
 | `input_ports` | list of UpfSupplyPort | Its supply inputs |
 | `output_port` | UpfSupplyPort | Its supply output |
 | `supply_set` | str | The supply set of its control circuits |
-| `instances` | list of str | Cells already in the design that implement it, by full name |
+| `instances` | list of Instance in place | Cells already in the design that implement it |
 | `states` | list of UpfSwitchState | Its states |
 | `controls` | list of UpfControlSignal | Its control and acknowledge signals |
 
@@ -434,7 +434,10 @@ A control net made in UPF (create_logic_net). Token `upf_logic_net:NAME`. In `Up
 | Field | Type | What it is |
 |---|---|---|
 | `name` | str | Its full name |
-| `connected_to` | list of str | What connect_logic_net connects it to, by full name |
+| `connected_to` | list of str | What connect_logic_net connects it to, by full name: nets, pins and ports of the design, or UPF logic ports |
+| `nets` | list of Net in place | The nets of the design it connects to |
+| `pins` | list of Pin in place | The instance pins it connects to |
+| `ports` | list of Port in place | The ports of the design it connects to |
 
 ### `UpfLogicPort`
 

@@ -129,6 +129,8 @@ TEST(States, Errors)
     EXPECT_EQ(f.error("add_power_state SS -state {ON -supply {a}}"), "UPF-002");
     EXPECT_EQ(f.error("add_power_state -state {ON}"), "UPF-004");
     EXPECT_EQ(f.error("add_power_state SS -state"), "UPF-004");
+    EXPECT_EQ(f.error("add_power_state SS"), "UPF-004");
+    f.ok("add_power_state SS -complete -update");
     EXPECT_EQ(f.error("add_power_state -supply -domain SS -state {ON}"), "UPF-005");
 }
 

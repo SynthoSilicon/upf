@@ -251,7 +251,7 @@ namespace upf::reader
         {
             std::string kind;
             std::optional<std::string> given;
-            bool update = false;
+            bool update = false, complete = false;
             std::vector<StateWords> states;
             for (std::size_t i = 1; i < words.size(); ++i)
             {
@@ -263,7 +263,10 @@ namespace upf::reader
                     kind = word;
                 }
                 else if (word == "-complete")
+                {
+                    complete = true;
                     ctx.messages().warn_once("add_power_state -complete", "UPF-008", ctx.source(), "add_power_state: -complete isn't used");
+                }
                 else if (word == "-state")
                 {
                     if (i + 1 >= words.size())
@@ -305,6 +308,8 @@ namespace upf::reader
             }
             if (!given)
                 return fail("UPF-004", "add_power_state: missing argument object");
+            if (states.empty() && !complete)
+                return fail("UPF-004", "add_power_state: -state is required");
 
             Object object{.name = ctx.full(*given), .set = {}, .domain = {}};
             if (kind.empty() || kind == "-domain")

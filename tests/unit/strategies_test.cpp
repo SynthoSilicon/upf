@@ -20,6 +20,10 @@ namespace
             const auto isolation = root().get_upf_isolation_by_name(name);
             return isolation.valid() ? root().get_upf_isolation_controls(isolation) : root().get_upf_retention_controls(root().get_upf_retention_by_name(name));
         }
+        static le::InstanceId isolation_cell(const le::Root &root)
+        {
+            return root.get_instance_by_name(root.get_design_schematic(design(root, "aon_blk")), "u_iso");
+        }
         const le::UpfControlSignalData &control(le::UpfControlSignalId id) { return *root().get_upf_control_signal(id); }
     };
 }
@@ -37,12 +41,26 @@ TEST(Strategies, Isolation)
     EXPECT_EQ(iso.source_supply, "PD");
     EXPECT_EQ(iso.sink_supply, "SS");
     EXPECT_EQ(iso.location, "parent");
-    EXPECT_EQ(iso.instances, Names{"u_aon/u_iso"});
+    EXPECT_EQ(names(f.root(), iso.instances), Names{"u_aon/u_iso"});
     EXPECT_TRUE(iso.diff_supply_only);
     ASSERT_EQ(f.controls("PD.iso").size(), 1u);
     EXPECT_EQ(f.control(f.controls("PD.iso")[0]).sense, le::UpfSense::LOW);
     EXPECT_EQ(f.root().get_net(f.control(f.controls("PD.iso")[0]).net.id)->name, "iso_en");
     EXPECT_FALSE(f.isolation("PD.iso").no_isolation);
+}
+
+TEST(Strategies, ExistingCellsFollowARename)
+{
+    Strategies f;
+    f.ok({"set_isolation iso -domain PD -instance {{{u_aon/u_iso} A}}", "set_retention ret -domain PD -instance {u_core/r1}"});
+    {
+        auto view = f.session.write("rename");
+        ASSERT_TRUE(view.update_instance(f.isolation_cell(view.root()), {.name = "u_new"}));
+    }
+    EXPECT_EQ(names(f.root(), f.isolation("PD.iso").instances), Names{"u_aon/u_new"});
+    EXPECT_EQ(names(f.root(), f.retention("PD.ret").instances), Names{"u_core/r1"});
+    EXPECT_EQ(f.error("set_isolation x -domain PD -instance nope"), "UPF-010");
+    EXPECT_EQ(f.error("set_isolation x -domain PD -instance {{u_aon/u_new A B}}"), "UPF-003");
 }
 
 TEST(Strategies, IsolationTheOldWay)

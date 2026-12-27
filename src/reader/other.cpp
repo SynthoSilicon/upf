@@ -178,12 +178,22 @@ namespace upf::reader
             if (!id.valid())
                 return fail("UPF-011", std::format("there is no logic net {}", name));
             le::UpfLogicNetChanges changes;
-            changes.connected_to = ctx.root().get_upf_logic_net(id)->connected_to;
+            const le::UpfLogicNetData &net = *ctx.root().get_upf_logic_net(id);
+            changes.connected_to = net.connected_to;
+            changes.nets = net.nets;
+            changes.pins = net.pins;
+            changes.ports = net.ports;
             for (const std::string &port : args.list("-ports"))
             {
                 auto signal = ctx.signal(port);
                 UPF_TRY(signal);
                 changes.connected_to->push_back(std::move(signal->name));
+                if (signal->net.id.valid())
+                    changes.nets->push_back(std::move(signal->net));
+                if (signal->pin.id.valid())
+                    changes.pins->push_back(std::move(signal->pin));
+                if (signal->port.id.valid())
+                    changes.ports->push_back(std::move(signal->port));
             }
             UPF_TRY(edited(ctx.view().update_upf_logic_net(id, std::move(changes))));
             return "";

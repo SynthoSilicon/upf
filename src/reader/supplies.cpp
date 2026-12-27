@@ -455,8 +455,9 @@ namespace upf::reader
                 UPF_TRY(set);
                 data.supply_set = *std::move(set);
             }
-            for (const std::string &instance : args.list("-instances"))
-                data.instances.push_back(ctx.full(instance));
+            auto instances = ctx.cells(args.list("-instances"));
+            UPF_TRY(instances);
+            data.instances = *std::move(instances);
             UPF_TRY(ctx.stamp(data));
             const auto id = edited(ctx.view().create_upf_power_switch(std::move(data)));
             UPF_TRY(id);

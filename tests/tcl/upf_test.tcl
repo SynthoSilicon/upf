@@ -38,7 +38,7 @@ expect "its commands aren't added to the session" [info commands create_power_do
 expect "domains" [lsort [get_properties [get_upf_power_domains] .name]] {PD_AON PD_CORE}
 expect "a domain's instances" [get_properties upf_power_domain:PD_CORE .cells] instance:u_core
 expect "the switched net" [get_properties upf_supply_function:SS_CORE.power .net] upf_supply_net:VDD_SW
-expect "the isolation strategy" [get_properties upf_isolation:PD_CORE.iso .instances] u_aon/u_iso
+expect "the isolation strategy" [get_properties upf_isolation:PD_CORE.iso .instances] instance:u_aon/u_iso
 expect "states" [lsort [get_properties [get_upf_power_states] .name]] {PD_CORE.RUN PD_CORE.SLEEP SS_AON.ON SS_CORE.OFF SS_CORE.ON}
 expect "the file is noted" [file tail [lindex [get_properties upf_power_intent:upf .files] 0]] mv.upf
 expect "nothing was unknown" [llength [get_upf_commands]] 0

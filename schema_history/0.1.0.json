@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "fingerprint": "a2d13e5c431d8e78",
+  "fingerprint": "48aaf282a818b342",
   "descriptor": {
     "format": 1,
     "name": "upf",
@@ -543,8 +543,8 @@
           },
           {
             "name": "instances",
-            "kind": "scalar",
-            "type": "str",
+            "kind": "occurrence",
+            "type": "Instance",
             "list": true
           },
           {
@@ -715,8 +715,8 @@
           },
           {
             "name": "instances",
-            "kind": "scalar",
-            "type": "str",
+            "kind": "occurrence",
+            "type": "Instance",
             "list": true
           },
           {
@@ -899,8 +899,8 @@
           },
           {
             "name": "instances",
-            "kind": "scalar",
-            "type": "str",
+            "kind": "occurrence",
+            "type": "Instance",
             "list": true
           },
           {
@@ -1370,8 +1370,8 @@
           },
           {
             "name": "instances",
-            "kind": "scalar",
-            "type": "str",
+            "kind": "occurrence",
+            "type": "Instance",
             "list": true
           },
           {
@@ -2178,6 +2178,24 @@
             "name": "connected_to",
             "kind": "scalar",
             "type": "str",
+            "list": true
+          },
+          {
+            "name": "nets",
+            "kind": "occurrence",
+            "type": "Net",
+            "list": true
+          },
+          {
+            "name": "pins",
+            "kind": "occurrence",
+            "type": "Pin",
+            "list": true
+          },
+          {
+            "name": "ports",
+            "kind": "occurrence",
+            "type": "Port",
             "list": true
           },
           {
