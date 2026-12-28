@@ -4,6 +4,34 @@
 
 using namespace upf::test;
 
+TEST(Source, EveryCommandThatChangesAnObjectAddsItsLine)
+{
+    Fixture f;
+    int at = 0;
+    for (const char *line : {"create_supply_net VDD", "create_supply_net VSS", "create_supply_set SS -function {power VDD}", "create_supply_set SS -update -function {ground VSS} -reference_gnd VSS",
+          "create_power_domain PD -elements u_core", "create_power_domain PD -update -elements u_aon", "create_supply_net VDD -domain PD -reuse",
+          "add_power_state SS -state {ON -supply_expr {power == {FULL_ON 0.9}}}", "add_power_state SS -update -state {ON -simstate NORMAL}",
+          "set_isolation iso -domain PD -clamp_value 0", "set_isolation iso -domain PD -update -applies_to outputs", "set_isolation_control iso -domain PD -isolation_signal u_core/d -location parent",
+          "set_retention ret -domain PD", "set_retention ret -domain PD -update -retention_supply SS",
+          "set_level_shifter ls -domain PD", "set_level_shifter ls -domain PD -update -rule both",
+          "create_logic_net n", "connect_logic_net n -ports u_core/d"})
+    {
+        const auto done = f.run(line, "t.upf:" + std::to_string(++at));
+        ASSERT_TRUE(done) << line << "\n" << describe(done.error());
+    }
+    const le::Root &root = f.root();
+    EXPECT_EQ(root.get_upf_supply_set(root.get_upf_supply_set_by_name("SS"))->source, "t.upf:3, t.upf:4");
+    EXPECT_EQ(root.get_upf_supply_net(root.get_upf_supply_net_by_name("VDD"))->source, "t.upf:1, t.upf:7");
+    EXPECT_EQ(root.get_upf_supply_function(root.get_upf_supply_function_by_name("SS.power"))->source, "t.upf:3") << "made and set by one command";
+    EXPECT_EQ(root.get_upf_supply_function(root.get_upf_supply_function_by_name("SS.ground"))->source, "t.upf:4");
+    EXPECT_EQ(root.get_upf_power_domain(root.get_upf_power_domain_by_name("PD"))->source, "t.upf:5, t.upf:6");
+    EXPECT_EQ(root.get_upf_power_state(root.get_upf_power_state_by_name("SS.ON"))->source, "t.upf:8, t.upf:9");
+    EXPECT_EQ(root.get_upf_isolation(root.get_upf_isolation_by_name("PD.iso"))->source, "t.upf:10, t.upf:11, t.upf:12");
+    EXPECT_EQ(root.get_upf_retention(root.get_upf_retention_by_name("PD.ret"))->source, "t.upf:13, t.upf:14");
+    EXPECT_EQ(root.get_upf_level_shifter(root.get_upf_level_shifter_by_name("PD.ls"))->source, "t.upf:15, t.upf:16");
+    EXPECT_EQ(root.get_upf_logic_net(root.get_upf_logic_net_by_name("n"))->source, "t.upf:17, t.upf:18");
+}
+
 TEST(Scope, SetScopeReturnsThePreviousOne)
 {
     Fixture f;

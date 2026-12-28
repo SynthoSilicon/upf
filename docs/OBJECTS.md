@@ -26,8 +26,13 @@ work on every one. They are saved in `.led` files and can be undone.
   reads the intent.
 
 Every object but the `UpfPowerIntent` also has `source` (`file:line` of its
-command), `sequence` (the command's place in the order they ran; objects of
+command; see below), `sequence` (the command's place in the order they ran; objects of
 one command share it) and `scope` (where the command ran).
+
+A later command that changes an object, such as `add_power_state -update` or
+`set_isolation -update`, adds its own line to `source`: `top.upf:3, top.upf:9`.
+A command inside a proc, or in a file that a proc loads, also has the line outside any proc that called it:
+`procs.upf:4 (from top.upf:12)`. Commands typed at the prompt have no line.
 
 ### `UpfPowerIntent`
 

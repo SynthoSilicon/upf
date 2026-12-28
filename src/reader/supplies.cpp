@@ -46,6 +46,7 @@ namespace upf::reader
         }
         le::UpfSupplySetChanges changes;
         changes.same_as = other;
+        changes.source = ctx.changed_at(data.source);
         UPF_TRY(edited(ctx.view().update_upf_supply_set(own, std::move(changes))));
         // Functions the other set was given from this one could now go round in
         // a loop, through any of this set's. The failed command is rolled back.
@@ -93,6 +94,7 @@ namespace upf::reader
                 return fail("UPF-013", std::format("{} can't be {}, which is already it", data.name, to->name));
             changes.same_as = to->function;
         }
+        changes.source = ctx.changed_at(data.source);
         return edited(ctx.view().update_upf_supply_function(*id, std::move(changes)));
     }
 
@@ -158,6 +160,7 @@ namespace upf::reader
                     le::UpfSupplyNetChanges changes;
                     changes.domains = net.domains;
                     changes.domains->push_back(domain);
+                    changes.source = ctx.changed_at(net.source);
                     UPF_TRY(edited(ctx.view().update_upf_supply_net(id, std::move(changes))));
                 }
                 return args.text("name");
@@ -216,6 +219,7 @@ namespace upf::reader
                 UPF_TRY(ground);
                 le::UpfSupplySetChanges changes;
                 changes.reference_ground = ground->name;
+                changes.source = ctx.changed_at(ctx.root().get_upf_supply_set(id)->source);
                 UPF_TRY(edited(ctx.view().update_upf_supply_set(id, std::move(changes))));
             }
             return given;

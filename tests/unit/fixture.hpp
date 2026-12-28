@@ -46,10 +46,10 @@ namespace upf::test
             return root.get_design_by_name(root.get_library_by_name("lib"), name);
         }
 
-        Result<std::string> run(std::string_view line)
+        Result<std::string> run(std::string_view line, const std::string &source = "t.upf:1")
         {
             le::ext::WriteView view = session.write("upf");
-            auto done = exec(view, line, "t.upf:1", messages);
+            auto done = exec(view, line, source, messages);
             if (!done)
                 view.fail();
             return done;

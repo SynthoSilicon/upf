@@ -102,6 +102,20 @@ expect "a missing file can be skipped" [get_properties [get_upf_supply_nets] .na
 undo
 expect "still nothing" [llength [get_upf_power_intents]] 0
 
+# Where an object comes from: the lines of every command that changed it, and
+# of the call when they are in a proc. A proc's load_upf still finds its file.
+write_file sub/procs.upf "proc make {name} {\n    create_supply_net \$name\n}\nproc block {} {\n    load_upf inner.upf\n}"
+write_file sub/inner.upf "create_supply_net INNER"
+set called [write_file called.upf "load_upf sub/procs.upf\ncreate_supply_net PLAIN\nmake A\nblock\ncreate_power_domain PD\ncreate_supply_net A -reuse -domain PD"]
+cd $scratch
+read_upf called.upf
+cd $cwd
+proc where {net} { return [regsub -all {[^ (]*/} [get_properties upf_supply_net:$net .source] {}] }
+expect "a plain command" [where PLAIN] called.upf:2
+expect "in a proc, and changed later" [where A] "procs.upf:2 (from called.upf:3), called.upf:6"
+expect "a file loaded by a proc" [where INNER] "inner.upf:1 (from called.upf:4)"
+undo
+
 # A failed load that the file catches puts the scope back.
 write_file sub/fails.upf "set_scope b1_nope"
 set catches [write_file catches.upf "catch {load_upf [file join $scratch sub fails.upf] -scope u_core}\ncreate_supply_net AFTER"]

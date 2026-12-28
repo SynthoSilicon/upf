@@ -88,6 +88,7 @@ namespace upf::reader
                 changes.excluded_ports = joined(old.excluded_ports, excluded->ports);
                 changes.available_supplies = joined(old.available_supplies, available);
                 changes.atomic = old.atomic || args.flag("-atomic");
+                changes.source = ctx.changed_at(old.source);
                 UPF_TRY(edited(ctx.view().update_upf_power_domain(existing, std::move(changes))));
             }
             else

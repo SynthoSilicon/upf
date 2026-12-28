@@ -337,6 +337,7 @@ namespace upf::reader
                     if (!state.simstate.empty())
                         changes.simstate = state.simstate;
                     changes.illegal = state.illegal.value_or(old.illegal);
+                    changes.source = ctx.changed_at(old.source);
                     UPF_TRY(edited(ctx.view().update_upf_power_state(id, std::move(changes))));
                     const std::vector<le::UpfStateTermId> terms = ctx.root().get_upf_power_state_terms(id);
                     UPF_TRY(edited(ctx.view().delete_upf_state_term_batch(terms)));

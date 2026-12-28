@@ -50,17 +50,31 @@ proc upf::_exit {args} {
     error "exit can't be used in UPF"
 }
 
-# file:line of the command running in the UPF interpreter: its innermost
-# frame from a file.
-proc upf::_source {} {
+# file:line of the command running in the UPF interpreter, and, when that is
+# inside a proc or a file that a proc loads, of the line outside any proc that led to it.
+proc upf::_lines {} {
     set child upf_commands
+    set lines {}
     for {set level [interp eval $child {info frame}]} {$level > 0} {incr level -1} {
         set frame [interp eval $child [list info frame $level]]
-        if {[dict exists $frame file] && [dict exists $frame line]} {
-            return "[dict get $frame file]:[dict get $frame line]"
+        if {![dict exists $frame file] || ![dict exists $frame line]} {
+            continue
+        }
+        set in_proc [dict exists $frame proc]
+        if {[llength $lines] == 0 || !$in_proc} {
+            lappend lines "[dict get $frame file]:[dict get $frame line]"
+        }
+        if {!$in_proc} {
+            break
         }
     }
-    return ""
+    return $lines
+}
+
+# The lines as one text: "file:line" or "file:line (from file:line)".
+proc upf::_source {} {
+    lassign [upf::_lines] line from
+    return [expr {$from eq {} ? $line : "$line (from $from)"}]
 }
 
 proc upf::_dispatch {name args} {
@@ -90,7 +104,7 @@ proc upf::_load {name args} {
     }
     # A relative name is from the working directory, else from the file loading it.
     set path $file
-    if {![file exists $path] && [regexp {^(.*):\d+$} $source -> from]} {
+    if {![file exists $path] && [regexp {^(.*):\d+$} [lindex [upf::_lines] 0] -> from]} {
         set path [file join [file dirname $from] $file]
     }
     if {![file isfile $path] || ![file readable $path]} {
