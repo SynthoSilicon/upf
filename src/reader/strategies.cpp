@@ -205,6 +205,7 @@ namespace upf::reader
                 Changes changes;
                 set_lists(changes);
                 UPF_TRY(fill(changes));
+                changes.source = ctx.changed_at(old->source);
                 UPF_TRY(edited(update(existing, std::move(changes))));
                 return existing;
             }
@@ -281,6 +282,7 @@ namespace upf::reader
             {
                 le::UpfIsolationChanges changes;
                 UPF_TRY(fill_placement(ctx, args, changes, "set_isolation_control"));
+                changes.source = ctx.changed_at(ctx.root().get_upf_isolation(id)->source);
                 UPF_TRY(edited(ctx.view().update_upf_isolation(id, std::move(changes))));
             }
             UPF_TRY(add_isolation_signals(ctx, args, id, "set_isolation_control"));

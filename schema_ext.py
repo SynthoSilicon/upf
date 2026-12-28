@@ -41,7 +41,7 @@ def _enum(name, description, values):
 
 def _origin():
     return [
-        _f("source", "str", "top.upf:12", "file:line of the UPF command that made it"),
+        _f("source", "str", "top.upf:12", "file:line of the UPF command that made it and of each later one that changed it, with the line that called the proc a command is in"),
         _f("sequence", "int", 7, "Its command's place in the order the commands ran"),
         _f("scope", "str", "u_core", "The scope its command ran in, as a path from the top design; empty for the top"),
     ]

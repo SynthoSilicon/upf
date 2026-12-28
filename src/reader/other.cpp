@@ -195,6 +195,7 @@ namespace upf::reader
                 if (signal->port.id.valid())
                     changes.ports->push_back(std::move(signal->port));
             }
+            changes.source = ctx.changed_at(net.source);
             UPF_TRY(edited(ctx.view().update_upf_logic_net(id, std::move(changes))));
             return "";
         }

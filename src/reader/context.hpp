@@ -90,6 +90,14 @@ namespace upf::reader
             return {};
         }
 
+        /// @brief The source of an object from `made_at` that this command changes: every command's, in order.
+        std::string changed_at(const std::string &made_at) const
+        {
+            if (source_.empty() || made_at == source_ || made_at.ends_with(", " + source_))
+                return made_at;
+            return made_at.empty() ? source_ : made_at + ", " + source_;
+        }
+
         // Names.
         /// @brief `name` as a full name.
         std::string full(std::string_view name) const;
