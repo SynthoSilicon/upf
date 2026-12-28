@@ -7,7 +7,7 @@ reads UPF (IEEE 1801) files into database objects that other extensions can use.
 read_verilog -netlist -library lib cells.v top.v
 link
 current_schematic [get_schematics -of design:lib/top]
-upf_read top.upf
+read_upf top.upf
 get_properties [get_upf_power_domains] .name
 ```
 

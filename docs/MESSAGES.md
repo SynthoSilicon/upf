@@ -1,7 +1,7 @@
 # upf messages
 
 An error stops the file (or script), and nothing it did is kept, unless
-`upf_read -continue_on_error` skips the command. A warning is printed and
+`read_upf -continue_on_error` skips the command. A warning is printed and
 reading goes on. Both start with the file and line of the command.
 
 | Id | Kind | When | What to do |

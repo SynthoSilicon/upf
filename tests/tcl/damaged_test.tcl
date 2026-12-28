@@ -1,4 +1,4 @@
-# Damaged UPF files through upf_read: each is read or refused, and a refused
+# Damaged UPF files through read_upf: each is read or refused, and a refused
 # one leaves nothing.
 
 set data [file join [file dirname [file normalize [info script]]] .. data]
@@ -28,9 +28,9 @@ for {set i 0} {$i < 150} {incr i} {
     set out [open $path w]
     puts -nonewline $out $damaged
     close $out
-    if {[catch {upf_read $path} message]} {
+    if {[catch {read_upf $path} message]} {
         incr refused
-        if {![string match "upf_read: *" $message]} {
+        if {![string match "read_upf: *" $message]} {
             error "a message that doesn't name the command: $message"
         }
         if {[llength [get_upf_power_intents]] != 0} {

@@ -2,7 +2,7 @@
 
 ## Tcl commands
 
-- `upf_read [-scope instance] [-echo] [-continue_on_error] file` reads a UPF
+- `read_upf [-scope instance] [-echo] [-continue_on_error] file` reads a UPF
   file into the current design's power intent and returns
   `upf_power_intent:upf`. It starts at the top design, or at `-scope`, which
   the file then sees as the top. Several files add to the same intent.
@@ -22,7 +22,7 @@ To read a changed file again, delete the intent first:
 
 ```tcl
 delete_upf_power_intent upf_power_intent:upf
-upf_read top.upf
+read_upf top.upf
 ```
 
 ## UPF commands that are read

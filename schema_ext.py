@@ -3,7 +3,7 @@
 docs/OBJECTS.md documents every class.
 
 Every class is what a UPF file says: saved in .led files, undoable, and made
-and changed only by UPF commands (upf_read, upf_eval), so Tcl has no
+and changed only by UPF commands (read_upf, upf_eval), so Tcl has no
 create_ or update_ command for them. Only the whole UpfPowerIntent can be
 deleted. Names are therefore fixed, and a field may name another object by
 its full name (`supply`) where it can be of several classes.
